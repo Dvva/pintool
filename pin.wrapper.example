@@ -1,0 +1,21 @@
+#!/data/data/com.termux/files/usr/bin/bash
+# pintool 命令包装（复制到 ~/bin/pin 并 chmod +x）
+# 作用: 固定绝对路径 + 自带环境变量, 不依赖 .bashrc/.zshrc
+set -eu
+
+export PATH="/data/data/com.termux/files/usr/bin:/system/bin:/system/xbin:$HOME/bin:$PATH"
+export PYTHONUTF8=1 PYTHONIOENCODING=utf-8
+
+# 非交互入口(ssh 远程命令 / Termux:Widget / job-scheduler)不读 shell 配置,
+# 这里补一份兜底默认值; 交互式会话里 .zshrc 已经设置的值优先, 不会被覆盖。
+: "${PIN_PATH:=/sdcard/DCIM:/sdcard/Download:/sdcard/Pictures}"
+: "${PIN_EXCLUDE:=pintool_trash:_trash:.thumbnails:.trash}"
+: "${PIN_OUT:=/sdcard/Pictures/pintool}"
+: "${PIN_TRASH:=/sdcard/Pictures/pintool_trash}"
+: "${PIN_NAME:=pin_%Y%m%d_%H%M%S}"
+: "${PIN_DIR:=right}"
+: "${PIN_COLOR:=#ffffff}"
+: "${PIN_DELETE:=0}"
+export PIN_PATH PIN_EXCLUDE PIN_OUT PIN_TRASH PIN_NAME PIN_DIR PIN_COLOR PIN_DELETE
+
+exec /data/data/com.termux/files/usr/bin/python3 "$HOME/pintool/pin.py" "$@"

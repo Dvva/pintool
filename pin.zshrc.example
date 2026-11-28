@@ -1,0 +1,25 @@
+# ===== pintool 配置样例 =====
+# 这不是脚本的默认配置, 是你自己的偏好。把需要的行复制到:
+#   手机 Termux : ~/.zshrc
+#   PC Git Bash : ~/.bashrc
+# 优先级: 命令行参数 > 环境变量 > 脚本内置默认。
+
+# ---------------- 手机 (Termux + zsh) ----------------
+export PATH="$HOME/bin:$PATH"                                     # 让 ~/bin/pin 能直接调用
+export PIN_PATH="/sdcard/DCIM:/sdcard/Download:/sdcard/Pictures"   # 递归搜图根目录, 靠前的优先
+export PIN_EXCLUDE="pintool_trash:_trash:.thumbnails:.trash"       # 搜索时跳过的路径片段(回收站/缩略图)
+export PIN_OUT="/sdcard/Pictures/pintool"                          # 拼接结果默认目录
+export PIN_TRASH="/sdcard/Pictures/pintool_trash"                  # 删源图移到这(内含 .nomedia, 不进相册)
+export PIN_NAME="pin_%Y%m%d_%H%M%S"                                # 自动命名模板, strftime 格式
+export PIN_DIR="right"                                             # 默认方向: right 横排(左→右) / down 竖排
+export PIN_COLOR="#ffffff"                                         # 填充色 / 留边色 / 透明底
+export PIN_DELETE=0                                                # 1 = 默认把源图移入回收站
+
+# ---------------- PC (Git Bash 或 WSL) ----------------
+# export PIN_PATH="$HOME/Pictures:$HOME/Desktop"
+# export PIN_OUT="$HOME/Pictures/pintool"
+# export PIN_TRASH="$HOME/Pictures/pintool_trash"
+# export PIN_NAME="pin_%Y%m%d_%H%M%S"
+# export PIN_DIR="right"
+# export PIN_COLOR="#ffffff"
+# export PIN_DELETE=0
